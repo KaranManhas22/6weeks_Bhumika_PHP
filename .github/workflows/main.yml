@@ -13,14 +13,13 @@ jobs:
       - name: checkout repo
         uses: actions/checkout@v4
 
-      - name: deploy to vm
+      - name: deploy to AWS EC2
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.IP }}
           username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
+          password: ${{ secrets.SSH_PRIVATE_KEY }}
 
           script: |
-            cd /home/bhumika/6weeks_Bhumika_PHP
-            git pull origin main
-            pm2 start "php -S 0.0.0.0:8000" --name bhumika
+            whoami
+            hostname
